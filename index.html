@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>文创礼品商城｜学号末位9</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="page">
+    <!-- 顶部栏 -->
+    <header class="topbar">
+      <div class="brand">
+        文创礼品商城
+        <small>WENCHUANG GIFT SHOP</small>
+      </div>
+      <div class="top-note">
+        优惠：11:30-13:30 减4元；18:30-21:30 减6元
+      </div>
+      <a class="cart-link" href="#cart">🛒 购物车</a>
+    </header>
+
+    <!-- 主视觉 -->
+    <section class="hero">
+      <div>
+        <p class="eyebrow"></p>
+        <h1>把灵感装进礼盒</h1>
+        <p class="hero-text">
+          文创礼品商城精选文具、明信片与香薰摆件。<br>
+          当前主题：文创礼品｜个人优惠时段：11:30-13:30 减4元，18:30-21:30 减6元。
+        </p>
+        <a class="hero-link" href="#goods">挑选文创好物</a>
+      </div>
+      <div class="hero-icon">🎨</div>
+    </section>
+
+    <!-- 时钟与购物车 -->
+    <div class="clock-order-grid">
+      <!-- 时钟面板 -->
+      <section class="panel">
+        <h2>当前时间与优惠提醒</h2>
+
+        <div class="clock" id="clock">
+          <i class="num n12">12</i>
+          <i class="num n1">1</i>
+          <i class="num n2">2</i>
+          <i class="num n3">3</i>
+          <i class="num n4">4</i>
+          <i class="num n5">5</i>
+          <i class="num n6">6</i>
+          <i class="num n7">7</i>
+          <i class="num n8">8</i>
+          <i class="num n9">9</i>
+          <i class="num n10">10</i>
+          <i class="num n11">11</i>
+
+          <div class="hand hour" id="hourHand"></div>
+          <div class="hand minute" id="minuteHand"></div>
+          <div class="hand second" id="secondHand"></div>
+          <div class="pin"></div>
+        </div>
+
+        <div class="digital" id="digital">00:00:00</div>
+        <div class="date" id="date">加载日期中……</div>
+        <div class="time-rule" id="timeRule">正在判断当前优惠时段……</div>
+      </section>
+
+      <!-- 购物车面板 -->
+      <section class="panel" id="cart">
+        <h2>购物车与结算</h2>
+
+        <div class="cart-items" id="cartItems">
+          <p style="margin:0;color:#849188;font-size:12px;">购物车还是空的，先挑选文创好物吧。</p>
+        </div>
+
+        <div class="summary">
+          <div>
+            <p>商品总额</p>
+            <b id="sumGoods">¥0.00</b>
+          </div>
+          <div>
+            <p>配送费</p>
+            <b id="sumDelivery">¥0.00</b>
+          </div>
+          <div>
+            <p>金额优惠</p>
+            <b id="sumAmountDiscount">¥0.00</b>
+          </div>
+          <div>
+            <p>时间优惠</p>
+            <b id="sumTimeDiscount">¥0.00</b>
+          </div>
+          <div class="pay-total">
+            <p>最终应付</p>
+            <b id="sumPay">¥0.00</b>
+          </div>
+        </div>
+
+        <button class="checkout-btn" id="checkoutBtn">模拟结算</button>
+        <p class="message" id="message"></p>
+      </section>
+    </div>
+
+    <!-- 商品展示 -->
+    <div class="goods-heading" id="goods">
+      <div>
+        <h2>文创礼品精选</h2>
+        <p>点击“加入购物车”即可增加数量。</p>
+      </div>
+    </div>
+
+    <div class="goods-grid" id="goodsGrid"></div>
+
+    <!-- 规则说明 -->
+    <section class="rules">
+      <h2>结算规则说明</h2>
+      <div class="rules-grid">
+        <div>
+          <b>金额优惠规则</b>
+          <p>商品总额不足 59 元：原价结算，不收配送费；59 元至不足 99 元：加收 6 元配送费；99 元及以上：立减 10 元，不收配送费。</p>
+        </div>
+        <div>
+          <b>个人时间优惠</b>
+          <p>11:30-13:30 减 4 元；18:30-21:30 减 6 元。</p>
+        </div>
+        <div>
+          <b>最终应付金额</b>
+          <p>商品总额 + 配送费 − 金额优惠 − 时间优惠。购物车为空时，不计算时间优惠。</p>
+        </div>
+      </div>
+     
+    </section>
+
+    
+  </div>
+
+  <script>
+    // ==================== 商品数据 ====================
+    const PRODUCTS = [
+      {
+        id: "notebook",
+        emoji: "📚",
+        name: "手账本套装",
+        desc: "A5 方格手账本 + 和纸胶带 + 贴纸，记录日常灵感。",
+        price: 39.90,
+        tag: "文创文具"
+      },
+      {
+        id: "postcard",
+        emoji: "💌",
+        name: "城市明信片礼盒",
+        desc: "12 张原创插画明信片，附信封与火漆贴纸。",
+        price: 29.90,
+        tag: "原创设计"
+      },
+      {
+        id: "candle",
+        emoji: "🕯️",
+        name: "香薰蜡烛礼盒",
+        desc: "植物香调香薰蜡烛，适合阅读与睡前放松。",
+        price: 49.90,
+        tag: "礼品摆件"
+      }
+    ];
+
+    // 购物车数组：元素格式 { id: "notebook", qty: 2 }
+    const cart = [];
+
+    // DOM 元素
+    const goodsGrid = document.getElementById("goodsGrid");
+    const cartItems = document.getElementById("cartItems");
+    const checkoutBtn = document.getElementById("checkoutBtn");
+    const message = document.getElementById("message");
+
+    const hourHand = document.getElementById("hourHand");
+    const minuteHand = document.getElementById("minuteHand");
+    const secondHand = document.getElementById("secondHand");
+    const digital = document.getElementById("digital");
+    const dateBox = document.getElementById("date");
+    const timeRule = document.getElementById("timeRule");
+
+    // ==================== 工具函数 ====================
+    function getProduct(id) {
+      return PRODUCTS.find(function (item) {
+        return item.id === id;
+      });
+    }
+
+    function formatMoney(value) {
+      return "¥" + Number(value).toFixed(2);
+    }
+
+    function formatDiscount(value) {
+      return value > 0 ? "-¥" + Number(value).toFixed(2) : "¥0.00";
+    }
+
+    function formatDelivery(value) {
+      return value > 0 ? "+¥" + Number(value).toFixed(2) : "¥0.00";
+    }
+
+    // 根据当前时间判断学号末位 9 的时间优惠
+    function getTimeDiscount(date) {
+      const minutes = date.getHours() * 60 + date.getMinutes();
+
+      // 11:30-13:30，左闭右开
+      if (minutes >= 11 * 60 + 30 && minutes < 13 * 60 + 30) {
+        return { amount: 4, label: "当前处于时段一（11:30-13:30），时间优惠减4元" };
+      }
+
+      // 18:30-21:30，左闭右开
+      if (minutes >= 18 * 60 + 30 && minutes < 21 * 60 + 30) {
+        return { amount: 6, label: "当前处于时段二（18:30-21:30），时间优惠减6元" };
+      }
+
+      return { amount: 0, label: "当前不在优惠时段，无时间优惠" };
+    }
+
+    // ==================== 商品展示 ====================
+    function renderGoods() {
+      goodsGrid.innerHTML = PRODUCTS.map(function (product) {
+        return `
+          <article class="goods-card">
+            <div class="goods-picture">
+              <i>${product.tag}</i>
+              ${product.emoji}
+            </div>
+            <h3>${product.name}</h3>
+            <p class="goods-desc">${product.desc}</p>
+            <p class="goods-price">${formatMoney(product.price)}</p>
+            <input type="button" value="加入购物车" data-add="${product.id}">
+          </article>
+        `;
+      }).join("");
+    }
+
+    // ==================== 购物车操作 ====================
+    function addToCart(id) {
+      const product = getProduct(id);
+      if (!product) return;
+
+      const cartItem = cart.find(function (item) {
+        return item.id === id;
+      });
+
+      if (cartItem) {
+        cartItem.qty += 1;
+      } else {
+        cart.push({ id: id, qty: 1 });
+      }
+
+      renderCart();
+      message.textContent = `已加入：${product.name}`;
+    }
+
+    function removeFromCart(id) {
+      const index = cart.findIndex(function (item) {
+        return item.id === id;
+      });
+
+      if (index === -1) return;
+
+      const product = getProduct(id);
+
+      if (cart[index].qty > 1) {
+        cart[index].qty -= 1;
+      } else {
+        cart.splice(index, 1);
+      }
+
+      renderCart();
+      message.textContent = `已移除一件：${product.name}`;
+    }
+
+    function renderCartItems() {
+      if (cart.length === 0) {
+        cartItems.innerHTML =
+          '<p style="margin:0;color:#849188;font-size:12px;">购物车还是空的，先挑选文创好物吧。</p>';
+        return;
+      }
+
+      cartItems.innerHTML = cart.map(function (item) {
+        const product = getProduct(item.id);
+        const subtotal = product.price * item.qty;
+
+        return `
+          <div class="cart-row">
+            <p>${product.emoji} ${product.name} × ${item.qty}</p>
+            <b>${formatMoney(subtotal)}</b>
+            <input type="button" value="移除" data-remove="${item.id}">
+          </div>
+        `;
+      }).join("");
+    }
+
+    // ==================== 金额计算 ====================
+    function calculate() {
+      const goodsTotal = cart.reduce(function (sum, item) {
+        const product = getProduct(item.id);
+        return sum + product.price * item.qty;
+      }, 0);
+
+      let delivery = 0;
+      let amountDiscount = 0;
+
+      if (goodsTotal >= 99) {
+        delivery = 0;
+        amountDiscount = 10;
+      } else if (goodsTotal >= 59) {
+        delivery = 6;
+        amountDiscount = 0;
+      } else {
+        delivery = 0;
+        amountDiscount = 0;
+      }
+
+      // 购物车为空时不计算时间优惠，避免显示负数
+      const hasGoods = cart.length > 0;
+      const timeInfo = hasGoods
+        ? getTimeDiscount(new Date())
+        : { amount: 0, label: "购物车为空，不计算时间优惠" };
+
+      const timeDiscount = timeInfo.amount;
+      const pay = goodsTotal + delivery - amountDiscount - timeDiscount;
+
+      return {
+        goodsTotal: goodsTotal,
+        delivery: delivery,
+        amountDiscount: amountDiscount,
+        timeDiscount: timeDiscount,
+        timeLabel: timeInfo.label,
+        pay: pay
+      };
+    }
+
+    function renderSummary() {
+      const result = calculate();
+
+      document.getElementById("sumGoods").textContent = formatMoney(result.goodsTotal);
+      document.getElementById("sumDelivery").textContent = formatDelivery(result.delivery);
+      document.getElementById("sumAmountDiscount").textContent = formatDiscount(result.amountDiscount);
+      document.getElementById("sumTimeDiscount").textContent = formatDiscount(result.timeDiscount);
+      document.getElementById("sumPay").textContent = formatMoney(result.pay);
+    }
+
+    function renderCart() {
+      renderCartItems();
+      renderSummary();
+    }
+
+    // ==================== 模拟时钟 ====================
+    const WEEK = ["星期日", "星期一", "星期二", "星期三", "星期四", "星期五", "星期六"];
+
+    function updateClock() {
+      const now = new Date();
+
+      const hour = now.getHours();
+      const minute = now.getMinutes();
+      const second = now.getSeconds();
+
+      // 指针角度
+      const hourDeg = ((hour % 12) + minute / 60 + second / 3600) * 30;
+      const minuteDeg = (minute + second / 60) * 6;
+      const secondDeg = second * 6;
+
+      hourHand.style.transform = `translateX(-50%) rotate(${hourDeg}deg)`;
+      minuteHand.style.transform = `translateX(-50%) rotate(${minuteDeg}deg)`;
+      secondHand.style.transform = `translateX(-50%) rotate(${secondDeg}deg)`;
+
+      // 数字时间
+      const hh = String(hour).padStart(2, "0");
+      const mm = String(minute).padStart(2, "0");
+      const ss = String(second).padStart(2, "0");
+      digital.textContent = `${hh}:${mm}:${ss}`;
+
+      // 日期
+      dateBox.textContent =
+        `${now.getFullYear()}年${now.getMonth() + 1}月${now.getDate()}日 ${WEEK[now.getDay()]}`;
+
+      // 当前优惠提示
+      const timeInfo = getTimeDiscount(now);
+      timeRule.innerHTML =
+        `当前 ${hh}:${mm}｜${timeInfo.label}<br>` +
+        `本商城优惠：11:30-13:30 减4元；18:30-21:30 减6元`;
+
+      // 时间变化时同步更新购物车金额
+      renderSummary();
+    }
+
+    // ==================== 事件绑定 ====================
+    goodsGrid.addEventListener("click", function (event) {
+      const id = event.target.dataset.add;
+      if (id) {
+        addToCart(id);
+      }
+    });
+
+    cartItems.addEventListener("click", function (event) {
+      const id = event.target.dataset.remove;
+      if (id) {
+        removeFromCart(id);
+      }
+    });
+
+    checkoutBtn.addEventListener("click", function () {
+      if (cart.length === 0) {
+        message.textContent = "购物车为空，请先加入商品。";
+        return;
+      }
+
+      const result = calculate();
+      message.textContent =
+        `模拟结算成功：最终应付 ${formatMoney(result.pay)}` +
+        `（商品总额 ${formatMoney(result.goodsTotal)}，配送费 ${formatMoney(result.delivery)}，` +
+        `金额优惠 ${formatMoney(result.amountDiscount)}，时间优惠 ${formatMoney(result.timeDiscount)}）。` +
+        `本作业不连接真实支付。`;
+    });
+
+    // ==================== 初始化 ====================
+    renderGoods();
+    renderCart();
+    updateClock();
+    setInterval(updateClock, 1000);
+  </script>
+</body>
+</html>
